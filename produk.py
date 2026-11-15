@@ -10,7 +10,10 @@ Isi file ini:
 - F5 update_harga     : mengganti harga produk dengan nilai baru
 - F6 hapus_produk     : menghapus produk berdasarkan kode
 
+Tahap 2: F1, F4, F5, F6 mencatat riwayat lewat riwayat.catat_riwayat (R1).
 """
+
+import riwayat  # R1: modul riwayat transaksi (Tahap 2)
 
 # Array of Struct: seluruh produk disimpan di sini (hilang saat program ditutup)
 daftar_produk = []
@@ -57,6 +60,13 @@ def format_rupiah(angka):
     return f"Rp {teks}"
 
 
+def teks_angka(angka):
+    """R1: ubah angka ke teks tanpa .0, contoh: 15000.0 -> '15000'."""
+    if float(angka).is_integer():
+        return str(int(angka))
+    return str(angka)
+
+
 # ---------------------------------------------------------------
 # Fungsi pencarian internal
 # ---------------------------------------------------------------
@@ -98,13 +108,20 @@ def tambah_produk(kode_produk, nama, kategori, harga, stok):
         return False, error
 
     # Semua valid, simpan sebagai satu struct (dict)
-    daftar_produk.append({
+    produk_baru = {
         "kode_produk": kode_produk,
         "nama": nama,
         "kategori": kategori,
         "harga": harga_valid,
         "stok": stok_valid,
-    })
+    }
+    daftar_produk.append(produk_baru)
+
+    # R1: catat riwayat (baris ini hanya tercapai jika semua validasi berhasil)
+    riwayat.catat_riwayat(
+        "TAMBAH", produk_baru, "-",
+        f"stok={stok_valid}; harga={teks_angka(harga_valid)}"
+    )
     return True, f"Produk {nama} berhasil ditambahkan."
 
 
@@ -155,7 +172,6 @@ def tampilkan_semua_produk():
     if not daftar_produk:
         return "Belum ada produk yang tersimpan."
     return buat_tabel_produk(daftar_produk)
-
 
 
 # ---------------------------------------------------------------
@@ -209,7 +225,6 @@ def cari_produk(mode, kata_kunci):
     )
 
 
-
 # ---------------------------------------------------------------
 # F4: Update stok
 # ---------------------------------------------------------------
@@ -244,6 +259,9 @@ def update_stok(kode, stok_baru):
 
     item["stok"] = stok_valid
 
+    # R1: catat riwayat
+    riwayat.catat_riwayat("UBAH_STOK", item, str(stok_lama), str(stok_valid))
+
     return True, (
         f"Stok produk '{item['nama']}' berhasil diperbarui.\n"
         f"Stok sebelumnya : {stok_lama}\n"
@@ -272,6 +290,11 @@ def update_harga(kode, harga_baru):
     item = daftar_produk[index]
     harga_lama = item["harga"]
     item["harga"] = harga_valid
+
+    # R1: catat riwayat
+    riwayat.catat_riwayat("UBAH_HARGA", item,
+                          teks_angka(harga_lama), teks_angka(harga_valid))
+
     return True, (f"Harga produk {item['nama']} berhasil diperbarui: "
                   f"{format_rupiah(harga_lama)} menjadi {format_rupiah(harga_valid)}")
 
@@ -296,8 +319,17 @@ def hapus_produk(kode):
     if index == -1:
         return False, f"Produk dengan kode '{kode}' tidak ditemukan."
 
-    # Simpan nama sebelum produk dihapus
-    nama = daftar_produk[index]["nama"]
+    # Simpan data sebelum produk dihapus
+    item = daftar_produk[index]
+    nama = item["nama"]
+
+    # R1: catat riwayat SEBELUM pop (datanya masih dibutuhkan).
+    # Fungsi ini hanya dipanggil main.py setelah operator menjawab 'y',
+    # jadi pembatalan tidak tercatat.
+    riwayat.catat_riwayat(
+        "HAPUS", item,
+        f"stok={item['stok']}; harga={teks_angka(item['harga'])}", "-"
+    )
 
     # Hapus produk dari list
     daftar_produk.pop(index)
