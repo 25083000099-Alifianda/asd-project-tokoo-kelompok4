@@ -7,6 +7,7 @@ Isi file ini:
 - R1 catat_riwayat              : mencatat satu aksi sebagai node baru di akhir
 - R2 tampilkan_semua_riwayat    : menampilkan semua riwayat (lama ke baru)
 - R3 tampilkan_riwayat_produk   : menampilkan riwayat satu produk berdasarkan kode
+- R4 tampilkan_riwayat_terbaru  : menampilkan N riwayat terbaru (terbaru ke terlama)
 """
 
 from datetime import datetime
@@ -15,46 +16,59 @@ from datetime import datetime
 # ---------------------------------------------------------------
 # Struktur data: Node dan Singly Linked List
 # ---------------------------------------------------------------
+# ---------------------------------------------------------------
+# Struktur data: Node dan Doubly Linked List (dengan tail)
+# ---------------------------------------------------------------
 class Node:
-    """Satu node menyimpan satu dict riwayat dan penunjuk ke node berikutnya."""
+    """Satu node menyimpan satu dict riwayat, penunjuk ke node
+    sebelumnya (prev) dan ke node berikutnya (next)."""
 
     def __init__(self, data):
         self.data = data
+        self.prev = None
         self.next = None
 
 
-class LinkedList:
-    """Singly Linked List: hanya punya head."""
+class DoublyLinkedList:
+    """Doubly Linked List: punya head dan tail."""
 
     def __init__(self):
         self.head = None
+        self.tail = None
         self.jumlah = 0
 
     def kosong(self):
         return self.head is None
 
     def insert_akhir(self, data):
-        """Tambah node baru di akhir. Harus berjalan dari head (O(n))."""
+        """Tambah node baru di akhir lewat tail, tanpa berjalan dari head (O(1))."""
         node_baru = Node(data)
         if self.head is None:
             self.head = node_baru
+            self.tail = node_baru
         else:
-            saat_ini = self.head
-            while saat_ini.next is not None:
-                saat_ini = saat_ini.next
-            saat_ini.next = node_baru
+            node_baru.prev = self.tail
+            self.tail.next = node_baru
+            self.tail = node_baru
         self.jumlah += 1
 
     def iter_maju(self):
-        """Telusuri dari head sampai ujung, kembalikan data tiap node."""
+        """Telusuri dari head ke ujung (lama ke baru)."""
         saat_ini = self.head
         while saat_ini is not None:
             yield saat_ini.data
             saat_ini = saat_ini.next
 
+    def iter_mundur(self):
+        """Telusuri dari tail mundur lewat prev (baru ke lama)."""
+        saat_ini = self.tail
+        while saat_ini is not None:
+            yield saat_ini.data
+            saat_ini = saat_ini.prev
+
 
 # Satu-satunya linked list riwayat (hilang saat program ditutup)
-daftar_riwayat = LinkedList()
+daftar_riwayat = DoublyLinkedList()
 
 
 # ---------------------------------------------------------------
@@ -147,3 +161,30 @@ def tampilkan_riwayat_produk(kode):
 
     return (header_tabel() + tabel +
             f"\n\nMenampilkan {jumlah} riwayat untuk produk {kode}.")
+
+# ---------------------------------------------------------------
+# R4: Tampilkan N riwayat terbaru (terbaru ke terlama)
+# ---------------------------------------------------------------
+def tampilkan_riwayat_terbaru(n_teks):
+    """Tampilkan N riwayat terakhir, mulai dari tail lalu mundur lewat prev."""
+    if daftar_riwayat.kosong():
+        return "Belum ada riwayat transaksi."
+
+    # Validasi: N harus bilangan bulat > 0
+    try:
+        n = int(n_teks.strip())
+    except ValueError:
+        return "Jumlah (N) harus berupa angka bulat."
+    if n <= 0:
+        return "Jumlah (N) harus lebih dari 0."
+
+    tabel = ""
+    jumlah = 0
+    for data in daftar_riwayat.iter_mundur():
+        if jumlah == n:
+            break
+        tabel += "\n" + baris_dari(data)
+        jumlah += 1
+
+    # Jika N lebih besar dari jumlah catatan, loop berhenti sendiri di head
+    return header_tabel() + tabel + f"\n\nMenampilkan {jumlah} riwayat terbaru."

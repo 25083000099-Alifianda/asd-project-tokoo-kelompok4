@@ -218,6 +218,17 @@ def menu_riwayat_produk():
 
 
 # ---------------------------------------------------------------
+# R4: Riwayat terbaru
+# ---------------------------------------------------------------
+def menu_riwayat_terbaru():
+    """Minta jumlah N lalu tampilkan N riwayat terbaru."""
+    print("\n=== Riwayat Terbaru ===")
+    n = input("Tampilkan berapa riwayat terbaru? ")
+    print()
+    print(riwayat.tampilkan_riwayat_terbaru(n))
+
+
+# ---------------------------------------------------------------
 # Program utama
 # ---------------------------------------------------------------
 # Pemetaan pilihan menu ke fungsi yang dijalankan
@@ -230,6 +241,7 @@ AKSI_MENU = {
     "6": menu_hapus_produk,
     "7": menu_riwayat_semua,
     "8": menu_riwayat_produk,
+    "9": menu_riwayat_terbaru,
 }
 
 
