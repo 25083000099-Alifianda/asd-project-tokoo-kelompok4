@@ -1,4 +1,5 @@
 import produk
+import riwayat
 
 LEBAR_GARIS = 44
 
@@ -24,6 +25,9 @@ def tampilkan_menu_utama():
     print("4. Update Stok Produk")
     print("5. Update Harga Produk")
     print("6. Hapus Produk")
+    print("7. Tampilkan Riwayat Transaksi")
+    print("8. Riwayat per Produk")
+    print("9. Riwayat Terbaru")
     print("0. Keluar")
     print("-" * LEBAR_GARIS)
 
@@ -193,6 +197,24 @@ def menu_hapus_produk():
     berhasil, pesan = produk.hapus_produk(kode)
     print(pesan)
 
+# ---------------------------------------------------------------
+# R2: Tampilkan seluruh riwayat
+# ---------------------------------------------------------------
+def menu_riwayat_semua():
+    """Tampilkan seluruh riwayat dari yang paling lama."""
+    print("\n=== Riwayat Transaksi ===")
+    print(riwayat.tampilkan_semua_riwayat())
+
+
+# ---------------------------------------------------------------
+# R3: Tampilkan riwayat per produk
+# ---------------------------------------------------------------
+def menu_riwayat_produk():
+    """Minta kode produk lalu tampilkan riwayatnya."""
+    print("\n=== Riwayat per Produk ===")
+    kode = input("Kode produk : ")
+    print()
+    print(riwayat.tampilkan_riwayat_produk(kode))
 
 
 # ---------------------------------------------------------------
@@ -206,6 +228,8 @@ AKSI_MENU = {
     "4": menu_update_stok,
     "5": menu_update_harga,
     "6": menu_hapus_produk,
+    "7": menu_riwayat_semua,
+    "8": menu_riwayat_produk,
 }
 
 
@@ -215,7 +239,7 @@ def main():
 
     while True:
         tampilkan_menu_utama()
-        pilihan = input("Pilih menu (0-6): ").strip()
+        pilihan = input("Pilih menu (0-8): ").strip()
 
         if pilihan == "0":
             print("\nTerima kasih. Program selesai.")
@@ -223,7 +247,7 @@ def main():
 
         aksi = AKSI_MENU.get(pilihan)
         if aksi is None:
-            print("Pilihan tidak valid. Masukkan angka 0 sampai 6.")
+            print("Pilihan tidak valid. Masukkan angka 0 sampai 8.")
             continue
 
         aksi()
