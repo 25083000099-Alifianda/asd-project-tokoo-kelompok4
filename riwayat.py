@@ -1,6 +1,6 @@
 """
 riwayat.py
-Modul riwayat transaksi (Tahap 2: Linked List).
+Modul riwayat transaksi (Tahap 2: Linked List, Tahap 3: catatan UNDO).
 
 Isi file ini:
 - class Node, class DoublyLinkedList : rantai riwayat buatan sendiri
@@ -8,10 +8,11 @@ Isi file ini:
 - R2 tampilkan_semua_riwayat    : menampilkan semua riwayat (lama ke baru)
 - R3 tampilkan_riwayat_produk   : menampilkan riwayat satu produk berdasarkan kode
 - R4 tampilkan_riwayat_terbaru  : menampilkan N riwayat terbaru (terbaru ke terlama)
+
+Tahap 3: aksi UNDO dicatat dengan atribut tambahan aksi_dibatalkan (U4).
 """
 
 from datetime import datetime
-
 
 
 # ---------------------------------------------------------------
@@ -70,15 +71,17 @@ daftar_riwayat = DoublyLinkedList()
 
 
 # ---------------------------------------------------------------
-# R1: Catat riwayat otomatis
+# R1 / U4: Catat riwayat
 # ---------------------------------------------------------------
-def catat_riwayat(aksi, produk, nilai_lama, nilai_baru):
+def catat_riwayat(aksi, produk, nilai_lama, nilai_baru, aksi_dibatalkan="-"):
     """Catat satu aksi sebagai node baru di akhir linked list.
-    aksi: TAMBAH / UBAH_STOK / UBAH_HARGA / HAPUS.
-    produk: dict produk terkait (kode_produk dan nama diambil dari sini)."""
+    aksi: TAMBAH / UBAH_STOK / UBAH_HARGA / HAPUS / UNDO.
+    produk: dict produk terkait (kode_produk dan nama diambil dari sini).
+    aksi_dibatalkan: hanya diisi untuk aksi UNDO (aksi yang dibatalkan)."""
     data = {
         "no_urut": daftar_riwayat.jumlah + 1,
         "aksi": aksi,
+        "aksi_dibatalkan": aksi_dibatalkan,
         "kode_produk": produk["kode_produk"],
         "nama_produk": produk["nama"],
         "nilai_lama": nilai_lama,
@@ -92,7 +95,7 @@ def catat_riwayat(aksi, produk, nilai_lama, nilai_baru):
 # Fungsi bantu: format tabel
 # ---------------------------------------------------------------
 HEADER = ("No", "Waktu", "Aksi", "Kode", "Nama Produk", "Nilai Lama", "Nilai Baru")
-LEBAR = (4, 19, 10, 8, 18, 14, 22)
+LEBAR = (4, 19, 18, 8, 18, 22, 22)
 
 
 def format_baris(nilai):
@@ -106,10 +109,17 @@ def header_tabel():
     return judul + "\n" + "-" * len(judul)
 
 
+def teks_aksi(data):
+    """Teks kolom Aksi. Untuk UNDO ditulis 'UNDO (HAPUS)', dst."""
+    if data["aksi"] == "UNDO":
+        return f"UNDO ({data['aksi_dibatalkan']})"
+    return data["aksi"]
+
+
 def baris_dari(data):
     """Ubah satu dict riwayat menjadi satu baris tabel."""
     return format_baris((
-        data["no_urut"], data["waktu"], data["aksi"], data["kode_produk"],
+        data["no_urut"], data["waktu"], teks_aksi(data), data["kode_produk"],
         data["nama_produk"], data["nilai_lama"], data["nilai_baru"],
     ))
 
@@ -123,7 +133,7 @@ def tampilkan_semua_riwayat():
         return "Belum ada riwayat transaksi."
 
     hasil = header_tabel()
-    hitung = {"TAMBAH": 0, "UBAH_STOK": 0, "UBAH_HARGA": 0, "HAPUS": 0}
+    hitung = {"TAMBAH": 0, "UBAH_STOK": 0, "UBAH_HARGA": 0, "HAPUS": 0, "UNDO": 0}
 
     # Traversal dari head sampai ujung, tanpa menyalin ke list lain
     for data in daftar_riwayat.iter_maju():
