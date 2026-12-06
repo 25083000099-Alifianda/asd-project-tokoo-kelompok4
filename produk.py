@@ -11,9 +11,13 @@ Isi file ini:
 - F6 hapus_produk     : menghapus produk berdasarkan kode
 
 Tahap 2: F1, F4, F5, F6 mencatat riwayat lewat riwayat.catat_riwayat (R1).
+Tahap 3: F1, F4, F5, F6 merekam aksi lewat undo.rekam_undo (U2).
+         Fungsi inti (*_inti) mengubah data tanpa mencatat riwayat dan tanpa
+         merekam undo, supaya bisa dipakai oleh fitur maupun oleh Undo.
 """
 
 import riwayat  # R1: modul riwayat transaksi (Tahap 2)
+import undo     # U2: modul stack undo (Tahap 3)
 
 # Array of Struct: seluruh produk disimpan di sini (hilang saat program ditutup)
 daftar_produk = []
@@ -81,6 +85,35 @@ def cari_index_by_kode(kode):
 
 
 # ---------------------------------------------------------------
+# Fungsi inti pengubah data (dipakai oleh fitur F1/F4/F5/F6 dan oleh Undo)
+# Fungsi-fungsi ini TIDAK mencatat riwayat dan TIDAK merekam undo.
+# ---------------------------------------------------------------
+def tambah_inti(produk_baru):
+    """Tambahkan produk ke akhir daftar."""
+    daftar_produk.append(produk_baru)
+
+
+def hapus_inti(index):
+    """Keluarkan produk pada index dari daftar, lalu kembalikan produk itu."""
+    return daftar_produk.pop(index)
+
+
+def sisip_inti(posisi, item):
+    """Sisipkan produk kembali pada posisi (index) tertentu."""
+    daftar_produk.insert(posisi, item)
+
+
+def ubah_stok_inti(item, stok_baru):
+    """Ganti stok sebuah produk."""
+    item["stok"] = stok_baru
+
+
+def ubah_harga_inti(item, harga_baru):
+    """Ganti harga sebuah produk."""
+    item["harga"] = harga_baru
+
+
+# ---------------------------------------------------------------
 # F1: Tambah produk
 # ---------------------------------------------------------------
 def tambah_produk(kode_produk, nama, kategori, harga, stok):
@@ -115,13 +148,16 @@ def tambah_produk(kode_produk, nama, kategori, harga, stok):
         "harga": harga_valid,
         "stok": stok_valid,
     }
-    daftar_produk.append(produk_baru)
+    tambah_inti(produk_baru)
 
     # R1: catat riwayat (baris ini hanya tercapai jika semua validasi berhasil)
     riwayat.catat_riwayat(
         "TAMBAH", produk_baru, "-",
         f"stok={stok_valid}; harga={teks_angka(harga_valid)}"
     )
+    # U2: rekam aksi ke stack undo
+    undo.rekam_undo("TAMBAH", kode_produk, "-")
+
     return True, f"Produk {nama} berhasil ditambahkan."
 
 
@@ -257,10 +293,12 @@ def update_stok(kode, stok_baru):
     item = daftar_produk[index]
     stok_lama = item["stok"]
 
-    item["stok"] = stok_valid
+    ubah_stok_inti(item, stok_valid)
 
     # R1: catat riwayat
     riwayat.catat_riwayat("UBAH_STOK", item, str(stok_lama), str(stok_valid))
+    # U2: rekam aksi ke stack undo (simpan NILAI lama, bukan dict produk)
+    undo.rekam_undo("UBAH_STOK", item["kode_produk"], stok_lama)
 
     return True, (
         f"Stok produk '{item['nama']}' berhasil diperbarui.\n"
@@ -289,11 +327,13 @@ def update_harga(kode, harga_baru):
 
     item = daftar_produk[index]
     harga_lama = item["harga"]
-    item["harga"] = harga_valid
+    ubah_harga_inti(item, harga_valid)
 
     # R1: catat riwayat
     riwayat.catat_riwayat("UBAH_HARGA", item,
                           teks_angka(harga_lama), teks_angka(harga_valid))
+    # U2: rekam aksi ke stack undo (simpan NILAI lama, bukan dict produk)
+    undo.rekam_undo("UBAH_HARGA", item["kode_produk"], harga_lama)
 
     return True, (f"Harga produk {item['nama']} berhasil diperbarui: "
                   f"{format_rupiah(harga_lama)} menjadi {format_rupiah(harga_valid)}")
@@ -323,15 +363,17 @@ def hapus_produk(kode):
     item = daftar_produk[index]
     nama = item["nama"]
 
-    # R1: catat riwayat SEBELUM pop (datanya masih dibutuhkan).
+    # R1: catat riwayat SEBELUM dihapus (datanya masih dibutuhkan).
     # Fungsi ini hanya dipanggil main.py setelah operator menjawab 'y',
     # jadi pembatalan tidak tercatat.
     riwayat.catat_riwayat(
         "HAPUS", item,
         f"stok={item['stok']}; harga={teks_angka(item['harga'])}", "-"
     )
+    # U2: rekam SALINAN produk dan posisinya sebelum dikeluarkan dari daftar
+    undo.rekam_undo("HAPUS", item["kode_produk"], item.copy(), posisi=index)
 
     # Hapus produk dari list
-    daftar_produk.pop(index)
+    hapus_inti(index)
 
     return True, f"Produk {nama} berhasil dihapus dari sistem."
