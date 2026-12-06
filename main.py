@@ -251,7 +251,7 @@ def main():
 
     while True:
         tampilkan_menu_utama()
-        pilihan = input("Pilih menu (0-8): ").strip()
+        pilihan = input("Pilih menu (0-9): ").strip()
 
         if pilihan == "0":
             print("\nTerima kasih. Program selesai.")
@@ -259,7 +259,7 @@ def main():
 
         aksi = AKSI_MENU.get(pilihan)
         if aksi is None:
-            print("Pilihan tidak valid. Masukkan angka 0 sampai 8.")
+            print("Pilihan tidak valid. Masukkan angka 0 sampai 9.")
             continue
 
         aksi()

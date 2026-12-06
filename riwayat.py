@@ -3,7 +3,7 @@ riwayat.py
 Modul riwayat transaksi (Tahap 2: Linked List).
 
 Isi file ini:
-- class Node, class LinkedList : rantai riwayat buatan sendiri
+- class Node, class DoublyLinkedList : rantai riwayat buatan sendiri
 - R1 catat_riwayat              : mencatat satu aksi sebagai node baru di akhir
 - R2 tampilkan_semua_riwayat    : menampilkan semua riwayat (lama ke baru)
 - R3 tampilkan_riwayat_produk   : menampilkan riwayat satu produk berdasarkan kode
@@ -13,9 +13,7 @@ Isi file ini:
 from datetime import datetime
 
 
-# ---------------------------------------------------------------
-# Struktur data: Node dan Singly Linked List
-# ---------------------------------------------------------------
+
 # ---------------------------------------------------------------
 # Struktur data: Node dan Doubly Linked List (dengan tail)
 # ---------------------------------------------------------------
@@ -161,6 +159,7 @@ def tampilkan_riwayat_produk(kode):
 
     return (header_tabel() + tabel +
             f"\n\nMenampilkan {jumlah} riwayat untuk produk {kode}.")
+
 
 # ---------------------------------------------------------------
 # R4: Tampilkan N riwayat terbaru (terbaru ke terlama)
