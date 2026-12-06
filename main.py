@@ -1,5 +1,6 @@
 import produk
 import riwayat
+import undo
 
 LEBAR_GARIS = 44
 
@@ -19,16 +20,18 @@ def tampilkan_menu_utama():
     print("\n" + "-" * LEBAR_GARIS)
     print("MENU UTAMA".center(LEBAR_GARIS))
     print("-" * LEBAR_GARIS)
-    print("1. Tambah Produk Baru")
-    print("2. Tampilkan Semua Produk")
-    print("3. Cari Produk")
-    print("4. Update Stok Produk")
-    print("5. Update Harga Produk")
-    print("6. Hapus Produk")
-    print("7. Tampilkan Riwayat Transaksi")
-    print("8. Riwayat per Produk")
-    print("9. Riwayat Terbaru")
-    print("0. Keluar")
+    print("1.  Tambah Produk Baru")
+    print("2.  Tampilkan Semua Produk")
+    print("3.  Cari Produk")
+    print("4.  Update Stok Produk")
+    print("5.  Update Harga Produk")
+    print("6.  Hapus Produk")
+    print("7.  Tampilkan Riwayat Transaksi")
+    print("8.  Riwayat per Produk")
+    print("9.  Riwayat Terbaru")
+    print("10. Undo Aksi Terakhir")
+    print("11. Lihat Aksi Terakhir")
+    print("0.  Keluar")
     print("-" * LEBAR_GARIS)
 
 
@@ -60,7 +63,6 @@ def menu_tampilkan_semua():
     """Tampilkan tabel semua produk."""
     print("\n=== Daftar Semua Produk ===")
     print(produk.tampilkan_semua_produk())
-
 
 
 # ---------------------------------------------------------------
@@ -104,7 +106,6 @@ def menu_cari_produk():
     print(pesan)
 
 
-
 # ---------------------------------------------------------------
 # F4: Update stok
 # ---------------------------------------------------------------
@@ -138,7 +139,7 @@ def menu_update_stok():
         return
 
     # Kirim perubahan ke fungsi pada produk.py
-    berhasil, pesan = produk.update_stok(kode, stok_baru)
+    _, pesan = produk.update_stok(kode, stok_baru)
 
     print("\n" + "=" * 35)
     print("HASIL UPDATE STOK".center(35))
@@ -194,8 +195,9 @@ def menu_hapus_produk():
         return
 
     # Jalankan fungsi penghapusan pada produk.py
-    berhasil, pesan = produk.hapus_produk(kode)
+    _, pesan = produk.hapus_produk(kode)
     print(pesan)
+
 
 # ---------------------------------------------------------------
 # R2: Tampilkan seluruh riwayat
@@ -229,6 +231,25 @@ def menu_riwayat_terbaru():
 
 
 # ---------------------------------------------------------------
+# U3: Undo aksi terakhir
+# ---------------------------------------------------------------
+def menu_undo():
+    """Batalkan aksi terakhir (tanpa konfirmasi, sesuai spesifikasi)."""
+    print("\n=== Undo Aksi Terakhir ===")
+    _, pesan = undo.undo_terakhir()
+    print(pesan)
+
+
+# ---------------------------------------------------------------
+# U5: Lihat aksi terakhir
+# ---------------------------------------------------------------
+def menu_lihat_aksi_terakhir():
+    """Tampilkan jumlah aksi yang bisa dibatalkan dan aksi teratas."""
+    print("\n=== Lihat Aksi Terakhir ===")
+    print(undo.lihat_aksi_terakhir())
+
+
+# ---------------------------------------------------------------
 # Program utama
 # ---------------------------------------------------------------
 # Pemetaan pilihan menu ke fungsi yang dijalankan
@@ -242,6 +263,8 @@ AKSI_MENU = {
     "7": menu_riwayat_semua,
     "8": menu_riwayat_produk,
     "9": menu_riwayat_terbaru,
+    "10": menu_undo,
+    "11": menu_lihat_aksi_terakhir,
 }
 
 
@@ -251,7 +274,7 @@ def main():
 
     while True:
         tampilkan_menu_utama()
-        pilihan = input("Pilih menu (0-9): ").strip()
+        pilihan = input("Pilih menu (0-11): ").strip()
 
         if pilihan == "0":
             print("\nTerima kasih. Program selesai.")
@@ -259,7 +282,7 @@ def main():
 
         aksi = AKSI_MENU.get(pilihan)
         if aksi is None:
-            print("Pilihan tidak valid. Masukkan angka 0 sampai 9.")
+            print("Pilihan tidak valid. Masukkan angka 0 sampai 11.")
             continue
 
         aksi()
