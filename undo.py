@@ -193,3 +193,12 @@ def lihat_aksi_terakhir():
 
     baris_aksi = f"Aksi terakhir: {aksi} produk {kode} {rincian}".rstrip()
     return f"Aksi yang bisa dibatalkan: {stack_undo.size()}\n{baris_aksi}"
+
+
+# ---------------------------------------------------------------
+# Q5: Kosongkan stack undo (dipakai setelah checkout berhasil)
+# ---------------------------------------------------------------
+def kosongkan_undo():
+    """Keluarkan semua entri dari stack undo memakai operasi Stack (pop berulang)."""
+    while not stack_undo.is_empty():
+        stack_undo.pop()

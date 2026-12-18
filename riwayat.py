@@ -133,8 +133,8 @@ def tampilkan_semua_riwayat():
         return "Belum ada riwayat transaksi."
 
     hasil = header_tabel()
-    hitung = {"TAMBAH": 0, "UBAH_STOK": 0, "UBAH_HARGA": 0, "HAPUS": 0, "UNDO": 0}
-
+    hitung = {"TAMBAH": 0, "UBAH_STOK": 0, "UBAH_HARGA": 0, "HAPUS": 0,
+              "UNDO": 0, "CHECKOUT": 0}
     # Traversal dari head sampai ujung, tanpa menyalin ke list lain
     for data in daftar_riwayat.iter_maju():
         hasil += "\n" + baris_dari(data)

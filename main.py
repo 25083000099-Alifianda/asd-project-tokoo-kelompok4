@@ -1,6 +1,7 @@
 import produk
 import riwayat
 import undo
+import antrean
 
 LEBAR_GARIS = 44
 
@@ -31,6 +32,9 @@ def tampilkan_menu_utama():
     print("9.  Riwayat Terbaru")
     print("10. Undo Aksi Terakhir")
     print("11. Lihat Aksi Terakhir")
+    print("12. Masuk Antrean Checkout")
+    print("13. Layani Pelanggan Terdepan")
+    print("14. Lihat Antrean")
     print("0.  Keluar")
     print("-" * LEBAR_GARIS)
 
@@ -250,6 +254,69 @@ def menu_lihat_aksi_terakhir():
 
 
 # ---------------------------------------------------------------
+# Q2: Masuk antrean
+# ---------------------------------------------------------------
+def menu_masuk_antrean():
+    """Minta nama dan item keranjang, lalu daftarkan pelanggan ke antrean."""
+    print("\n=== Masuk Antrean Checkout ===")
+    nama = input("Nama pelanggan : ")
+
+    pesan_nama = antrean.cek_nama(nama)
+    if pesan_nama:
+        print(pesan_nama)
+        return
+
+    keranjang = []
+    print("Masukkan item keranjang. Ketik 'selesai' pada kode produk untuk mengakhiri.")
+    while True:
+        kode = input("\nKode produk (atau 'selesai') : ").strip()
+        if kode.lower() == "selesai":
+            break
+        jumlah = input("Jumlah                       : ")
+        _, pesan = antrean.tambah_item_keranjang(keranjang, kode, jumlah)
+        print(pesan)
+
+    _, pesan = antrean.masuk_antrean(nama, keranjang)
+    print("\n" + pesan)
+
+
+# ---------------------------------------------------------------
+# Q3: Layani pelanggan terdepan
+# ---------------------------------------------------------------
+def menu_layani_pelanggan():
+    """Tampilkan pelanggan terdepan, minta konfirmasi y/n, lalu proses."""
+    print("\n=== Layani Pelanggan Terdepan ===")
+    status, pesan = antrean.periksa_terdepan()
+    print(pesan)
+
+    if status != "siap":
+        return   # antrean kosong, atau pelanggan gagal dan sudah dikeluarkan
+
+    # Ulangi pertanyaan sampai jawabannya y atau n
+    while True:
+        jawab = input("\nLayani pelanggan ini? (y/n): ").strip().lower()
+        if jawab in ("y", "n"):
+            break
+        print("Jawaban tidak valid. Ketik y atau n.")
+
+    print()
+    if jawab == "y":
+        _, pesan = antrean.proses_checkout()
+    else:
+        pesan = antrean.batalkan_layanan()
+    print(pesan)
+
+
+# ---------------------------------------------------------------
+# Q6: Lihat antrean
+# ---------------------------------------------------------------
+def menu_lihat_antrean():
+    """Tampilkan seluruh pelanggan yang menunggu."""
+    print("\n=== Lihat Antrean ===")
+    print(antrean.lihat_antrean())
+
+
+# ---------------------------------------------------------------
 # Program utama
 # ---------------------------------------------------------------
 # Pemetaan pilihan menu ke fungsi yang dijalankan
@@ -265,6 +332,9 @@ AKSI_MENU = {
     "9": menu_riwayat_terbaru,
     "10": menu_undo,
     "11": menu_lihat_aksi_terakhir,
+    "12": menu_masuk_antrean,
+    "13": menu_layani_pelanggan,
+    "14": menu_lihat_antrean,
 }
 
 
@@ -274,7 +344,7 @@ def main():
 
     while True:
         tampilkan_menu_utama()
-        pilihan = input("Pilih menu (0-11): ").strip()
+        pilihan = input("Pilih menu (0-14): ").strip()
 
         if pilihan == "0":
             print("\nTerima kasih. Program selesai.")
@@ -282,7 +352,7 @@ def main():
 
         aksi = AKSI_MENU.get(pilihan)
         if aksi is None:
-            print("Pilihan tidak valid. Masukkan angka 0 sampai 11.")
+            print("Pilihan tidak valid. Masukkan angka 0 sampai 14.")
             continue
 
         aksi()

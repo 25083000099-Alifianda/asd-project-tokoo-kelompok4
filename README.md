@@ -227,26 +227,26 @@ asd-project-tokoo-kelompok4/
 
 | Anggota | Bagian yang Dikerjakan | File / Fungsi |
 | --- | --- | --- |
-| (isi nama anggota) | Struktur data: `Node`, `DoublyLinkedList` | `riwayat.py` |
-| (isi nama anggota) | R1 Catat riwayat dan penyambungan ke F1, F4, F5, F6 | `riwayat.py`: `catat_riwayat()` · `produk.py` |
-| (isi nama anggota) | R2, R3, R4 dan menu 7, 8, 9 | `riwayat.py` · `main.py` |
+| **Muhammad Irsyad Firmansyah** | Struktur data: `Node`, `DoublyLinkedList` | `riwayat.py` |
+| **Muhammad Irsyad Firmansyah** | R1 Catat riwayat dan penyambungan ke F1, F4, F5, F6 | `riwayat.py`: `catat_riwayat()` · `produk.py` |
+| **Muhammad Irsyad Firmansyah** | R2, R3 dan menu 7, 8 | `riwayat.py`: `tampilkan_semua_riwayat()`, `tampilkan_riwayat_produk()` · `main.py` |
+| **Alifianda Nur Mahardika** | R4 Riwayat terbaru dan menu 9 | `riwayat.py`: `tampilkan_riwayat_terbaru()`, `iter_mundur()` · `main.py` |
 
 ### Tahap 3: Undo
 
 | Anggota | Bagian yang Dikerjakan | File / Fungsi |
 | --- | --- | --- |
-| (isi nama anggota) | U1 `Stack` dan U5 Lihat aksi terakhir | `undo.py` |
-| (isi nama anggota) | U2 Rekam aksi dan fungsi inti pengubah data | `undo.py`: `rekam_undo()` · `produk.py`: fungsi `*_inti` |
-| (isi nama anggota) | U3 Undo, U4 catatan UNDO di riwayat, dan menu 10, 11 | `undo.py`: `undo_terakhir()` · `riwayat.py` · `main.py` |
+| **Alifianda Nur Mahardika** | U1 `Stack` dan U2 Rekam aksi beserta fungsi inti pengubah data | `undo.py`: `Stack`, `rekam_undo()` · `produk.py`: fungsi `*_inti` |
+| **Alifianda Nur Mahardika** | U3 Undo, U4 catatan UNDO di riwayat, dan menu 10 | `undo.py`: `undo_terakhir()` · `riwayat.py`: `teks_aksi()` · `main.py` |
+| **Livia Agistina Afrizal** | U5 Lihat aksi terakhir dan menu 11 | `undo.py`: `lihat_aksi_terakhir()` · `main.py` |
 
 ### Tahap 4: Antrean Checkout
 
 | Anggota | Bagian yang Dikerjakan | File / Fungsi |
 | --- | --- | --- |
-| (isi nama anggota) | Q1 `Queue` dan Q6 Lihat antrean | `antrean.py` |
-| (isi nama anggota) | Q2 Masuk antrean dan menu 12 | `antrean.py`: `masuk_antrean()`, `tambah_item_keranjang()` · `main.py` |
-| (isi nama anggota) | Q3 Layani pelanggan, Q4 catat CHECKOUT, Q5 kosongkan undo, dan menu 13 | `antrean.py`: `periksa_terdepan()`, `proses_checkout()` · `undo.py`: `kosongkan_undo()` · `main.py` |
-
+| **Livia Agistina Afrizal** | Q1 `Queue`, Q2 Masuk antrean, dan menu 12 | `antrean.py`: `Queue`, `masuk_antrean()`, `tambah_item_keranjang()` · `main.py` |
+| **Karuniansyah Daryawan P. L.** | Q3 Layani pelanggan, Q4 catat CHECKOUT, Q5 kosongkan undo, dan menu 13 | `antrean.py`: `periksa_terdepan()`, `proses_checkout()` · `undo.py`: `kosongkan_undo()` · `main.py` |
+| **Karuniansyah Daryawan P. L.** | Q6 Lihat antrean dan menu 14 | `antrean.py`: `lihat_antrean()` · `main.py` |
 ---
 
 ## Tahapan Project
@@ -257,8 +257,6 @@ asd-project-tokoo-kelompok4/
 | 2 | Riwayat transaksi dengan Doubly Linked List (R1 sampai R4) | Selesai |
 | 3 | Fitur undo dengan Stack (U1 sampai U5) | Selesai |
 | 4 | Antrean checkout dengan Queue (Q1 sampai Q6) | Selesai |
-
-> **Catatan:** pada brief awal Tahap 4 juga memuat Tree (kategori produk) dan ada Tahap 5 (Sorting). Karena penyesuaian kalender akademik, keduanya **tidak dikerjakan** sesuai Addendum 4. Project final terdiri dari Tahap 1 sampai 4.
 
 ---
 
