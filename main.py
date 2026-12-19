@@ -283,28 +283,46 @@ def menu_masuk_antrean():
 # ---------------------------------------------------------------
 # Q3: Layani pelanggan terdepan
 # ---------------------------------------------------------------
+# ---------------------------------------------------------------
+# Q3: Layani pelanggan terdepan
+# ---------------------------------------------------------------
 def menu_layani_pelanggan():
-    """Tampilkan pelanggan terdepan, minta konfirmasi y/n, lalu proses."""
-    print("\n=== Layani Pelanggan Terdepan ===")
+    """Memeriksa pelanggan terdepan dan memproses checkout berdasarkan konfirmasi."""
+
+    print("\n" + "=" * 44)
+    print("LAYANI PELANGGAN TERDEPAN".center(44))
+    print("=" * 44)
+
+    # Periksa pelanggan terdepan tanpa langsung memproses checkout
     status, pesan = antrean.periksa_terdepan()
     print(pesan)
 
+    # Hentikan jika antrean kosong atau pelanggan tidak siap dilayani
     if status != "siap":
-        return   # antrean kosong, atau pelanggan gagal dan sudah dikeluarkan
+        return
 
-    # Ulangi pertanyaan sampai jawabannya y atau n
+    # Konfirmasi pelayanan
     while True:
-        jawab = input("\nLayani pelanggan ini? (y/n): ").strip().lower()
+        jawab = input("\nApakah pelanggan ini akan dilayani? (y/n): ")
+        jawab = jawab.strip().lower()
+
         if jawab in ("y", "n"):
             break
-        print("Jawaban tidak valid. Ketik y atau n.")
 
-    print()
+        print("Input tidak valid. Masukkan y untuk ya atau n untuk tidak.")
+
+    print("-" * 44)
+
+    # Proses checkout atau batalkan pelayanan
     if jawab == "y":
         _, pesan = antrean.proses_checkout()
+        print("HASIL CHECKOUT")
     else:
         pesan = antrean.batalkan_layanan()
+        print("PELAYANAN DIBATALKAN")
+
     print(pesan)
+    print("=" * 44)
 
 
 # ---------------------------------------------------------------
