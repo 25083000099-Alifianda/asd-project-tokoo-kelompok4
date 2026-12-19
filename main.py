@@ -283,9 +283,6 @@ def menu_masuk_antrean():
 # ---------------------------------------------------------------
 # Q3: Layani pelanggan terdepan
 # ---------------------------------------------------------------
-# ---------------------------------------------------------------
-# Q3: Layani pelanggan terdepan
-# ---------------------------------------------------------------
 def menu_layani_pelanggan():
     """Memeriksa pelanggan terdepan dan memproses checkout berdasarkan konfirmasi."""
 
@@ -329,9 +326,21 @@ def menu_layani_pelanggan():
 # Q6: Lihat antrean
 # ---------------------------------------------------------------
 def menu_lihat_antrean():
-    """Tampilkan seluruh pelanggan yang menunggu."""
-    print("\n=== Lihat Antrean ===")
-    print(antrean.lihat_antrean())
+    """Menampilkan seluruh pelanggan yang sedang menunggu checkout."""
+
+    print("\n" + "=" * 44)
+    print("DAFTAR ANTREAN CHECKOUT".center(44))
+    print("=" * 44)
+
+    # Mengambil informasi antrean dari modul antrean.py
+    hasil = antrean.lihat_antrean()
+
+    # Menampilkan hasil antrean
+    print(hasil)
+
+    print("=" * 44)
+    print("Informasi antrean selesai ditampilkan.")
+
 
 
 # ---------------------------------------------------------------
